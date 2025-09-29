@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EventLitez — Event Listing</title>
+  <meta name="description" content="EventLitez — Simple event listing app built with HTML, CSS and JS.">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <div>
+        <h1>EventLitez</h1>
+        <p class="lead">Create and Manage Events.</p>
+      </div>
+      <div class="controls">
+        <div class="chip" id="countChip">0 events</div>
+        <button class="btn ghost" id="toggleThemeBtn">Toggle theme</button>
+        <button class="btn" id="exportBtn">Export</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Left: Form -->
+      <form id="createEvent">
+        <h2>Create Event</h2>
+        <label for="title">Event Name *</label>
+        <input id="title" name="title" required />
+
+        <div class="row">
+          <div style="flex:1">
+            <label for="date">Date *</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+          <div style="width:120px">
+            <label for="time">Time</label>
+            <input id="time" name="time" type="time" />
+          </div>
+        </div>
+
+        <label for="location">Location</label>
+        <input id="location" name="location" />
+
+        <label for="desc">Description</label>
+        <textarea id="desc" name="desc"></textarea>
+
+        <div class="row">
+          <button class="btn" type="submit">Create</button>
+          <button class="btn ghost" type="button" id="clearForm">Clear</button>
+          <button class="btn danger" type="button" id="clearAll">Delete All</button>
+        </div>
+      </form>
+
+      <!-- Right: Listing -->
+      <section>
+        <div class="listHeader">
+          <input class="search" id="search" placeholder="Search events..." />
+          <div class="row">
+            <select id="filter">
+              <option value="all">All</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="past">Past</option>
+            </select>
+            <select id="sort">
+              <option value="date_asc">Date ↑</option>
+              <option value="date_desc">Date ↓</option>
+            </select>
+          </div>
+        </div>
+        <div id="eventsContainer"></div>
+      </section>
+    </main>
+
+    <footer class="appFooter">&copy; Sept 2025 EventLitez. Created by Harshith</footer>
+
+    <!-- Edit Modal -->
+    <div id="modalBackdrop" class="modalBackdrop" aria-hidden="true">
+      <div class="modal">
+        <h3>Edit event</h3>
+        <form id="editForm">
+          <input id="editId" type="hidden" />
+          <label for="editTitle">Event Name *</label>
+          <input id="editTitle" required />
+          <div class="row">
+            <div style="flex:1">
+              <label for="editDate">Date *</label>
+              <input id="editDate" type="date" required />
+            </div>
+            <div style="width:120px">
+              <label for="editTime">Time</label>
+              <input id="editTime" type="time" />
+            </div>
+          </div>
+          <label for="editLocation">Location</label>
+          <input id="editLocation" />
+          <label for="editDesc">Description</label>
+          <textarea id="editDesc"></textarea>
+          <div class="row">
+            <button class="btn" type="submit">Save</button>
+            <button class="btn ghost" type="button" id="closeModal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
